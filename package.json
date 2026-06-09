@@ -1,0 +1,43 @@
+{
+  "name": "caba-geoapp",
+  "version": "1.0.0",
+  "description": "Mapa interactivo de Buenos Aires - CABA GeoApp",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "webpack --config webpack.prod.js",
+    "build:dev": "webpack --config webpack.config.js",
+    "start": "webpack serve --config webpack.config.js --open --port=8080",
+    "deploy": "gh-pages -d dist"
+  },
+  "author": "DEN - GeoFly",
+  "license": "ISC",
+  "devDependencies": {
+    "@babel/core": "^7.14.3",
+    "@babel/preset-env": "^7.14.4",
+    "babel-loader": "^8.2.2",
+    "copy-webpack-plugin": "^9.0.0",
+    "css-loader": "^5.2.6",
+    "css-minimizer-webpack-plugin": "^3.0.0",
+    "file-loader": "^6.2.0",
+    "gh-pages": "^5.0.0",
+    "html-loader": "^2.1.2",
+    "html-webpack-plugin": "^5.3.1",
+    "mini-css-extract-plugin": "^1.6.0",
+    "style-loader": "^2.0.0",
+    "terser-webpack-plugin": "^5.1.2",
+    "webpack": "^5.38.1",
+    "webpack-cli": "^4.7.0",
+    "webpack-dev-server": "^3.11.2"
+  },
+  "dependencies": {
+    "bootstrap": "^5.2.3",
+    "leaflet": "^1.9.3",
+    "leaflet-easybutton": "^2.4.0",
+    "leaflet-sidebar": "^0.2.4",
+    "leaflet-simple-map-screenshoter": "^0.5.0",
+    "leaflet.locatecontrol": "^0.79.0",
+    "leaflet.smooth_marker_bouncing": "^3.0.2",
+    "leaflet.markercluster": "^1.5.3"
+  }
+}

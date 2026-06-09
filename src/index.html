@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+    <title>CABA Salud · Hospitales y Farmacias</title>
+</head>
+<body>
+
+    <!-- LOADING -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <span>Cargando CABA Salud...</span>
+    </div>
+
+    <!-- HEADER -->
+    <header class="app-header">
+        <div class="header-brand">
+            <span class="header-icon"><i class="fas fa-heartbeat"></i></span>
+            <div class="header-text">
+                <span class="header-title">CABA Salud</span>
+                <span class="header-sub">Hospitales · Farmacias · Rutas</span>
+            </div>
+        </div>
+
+        <!-- BUSCADOR DE ORIGEN -->
+        <div class="origin-search-wrapper">
+            <div class="origin-search-group">
+                <span class="origin-icon-pre">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="18" viewBox="0 0 22 28">
+                        <ellipse cx="11" cy="10" rx="9" ry="9" fill="#e53935"/>
+                        <circle cx="11" cy="10" r="4" fill="white"/>
+                        <polygon points="11,28 3,19 19,19" fill="#e53935"/>
+                    </svg>
+                </span>
+                <input
+                    type="text"
+                    id="originInput"
+                    class="origin-input"
+                    placeholder="Tu dirección de origen..."
+                    autocomplete="off"
+                >
+                <button class="btn-origin-go" id="originGoBtn" title="Ir">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            <div id="originSuggestions" class="suggestions-dropdown" style="display:none;"></div>
+        </div>
+
+        <!-- FILTROS DE CAPAS -->
+        <div class="layer-filters">
+            <button class="layer-btn active" data-layer="comunas" title="Polígonos de barrios">
+                <i class="fas fa-layer-group"></i> Barrios
+            </button>
+            <button class="layer-btn active layer-btn-hosp" data-layer="hospitales" title="Hospitales CABA">
+                <img src="./assets/images/hospital2.png" class="layer-btn-img"> Hospitales
+            </button>
+            <button class="layer-btn active layer-btn-farm" data-layer="farmacias" title="Farmacias CABA">
+                <img src="./assets/images/farmacia.png" class="layer-btn-img"> Farmacias
+            </button>
+        </div>
+    </header>
+
+    <!-- MAPA -->
+    <div id="map"></div>
+
+    <!-- PANEL DE RUTA -->
+    <div id="routePanel" class="route-panel" style="display:none;">
+        <div class="route-panel-inner">
+            <div class="route-header">
+                <i class="fas fa-route"></i>
+                <span id="routeTitle">Calculando ruta...</span>
+            </div>
+            <div id="routeInfo" class="route-info"></div>
+            <button class="btn-cancel-route" id="cancelRoute">
+                <i class="fas fa-times"></i> Cancelar ruta
+            </button>
+        </div>
+    </div>
+
+    <!-- PANEL LATERAL DE CAPAS -->
+    <div id="layerPanel" class="layer-panel">
+        <div class="layer-panel-header" id="layerPanelToggle">
+            <span><i class="fas fa-layer-group"></i> Capas y leyenda</span>
+            <i class="fas fa-chevron-left" id="layerPanelChevron"></i>
+        </div>
+
+        <div class="layer-panel-body" id="layerPanelBody">
+
+            <!-- BARRIOS -->
+            <div class="lp-section">
+                <div class="lp-section-title">
+                    <i class="fas fa-layer-group"></i> Barrios
+                </div>
+                <label class="lp-toggle">
+                    <input type="checkbox" checked data-layer="comunas">
+                    <span class="lp-toggle-track"></span>
+                    <span class="lp-toggle-label">Mostrar polígonos</span>
+                </label>
+                <div class="lp-legend-row">
+                    <span class="lp-swatch" style="background:#58a6ff;opacity:.7;border:1.5px solid #58a6ff"></span>
+                    <span>Límites de barrio</span>
+                </div>
+                <div class="lp-legend-row">
+                    <span class="lp-swatch" style="background:rgba(88,166,255,.28);border:2px solid #58a6ff"></span>
+                    <span>Barrio al pasar el cursor</span>
+                </div>
+            </div>
+
+            <div class="lp-divider"></div>
+
+            <!-- HOSPITALES -->
+            <div class="lp-section">
+                <div class="lp-section-title">
+                    <img src="./assets/images/hospital2.png" class="lp-icon-img"> Hospitales
+                </div>
+                <label class="lp-toggle">
+                    <input type="checkbox" checked data-layer="hospitales">
+                    <span class="lp-toggle-track"></span>
+                    <span class="lp-toggle-label">Mostrar hospitales</span>
+                </label>
+                <div class="lp-legend-row">
+                    <img src="./assets/images/hospital2.png" class="lp-icon-img lp-icon-green"> 
+                    <span>Guardia <strong>24 horas</strong></span>
+                </div>
+                <div class="lp-legend-row">
+                    <img src="./assets/images/hospital2.png" class="lp-icon-img">
+                    <span>Sin guardia 24 h</span>
+                </div>
+                <div class="lp-note">
+                    <i class="fas fa-info-circle"></i> Hacé clic en el ícono para ver dirección, teléfono y trazar ruta.
+                </div>
+            </div>
+
+            <div class="lp-divider"></div>
+
+            <!-- FARMACIAS -->
+            <div class="lp-section">
+                <div class="lp-section-title">
+                    <img src="./assets/images/farmacia.png" class="lp-icon-img"> Farmacias
+                </div>
+                <label class="lp-toggle">
+                    <input type="checkbox" checked data-layer="farmacias">
+                    <span class="lp-toggle-track"></span>
+                    <span class="lp-toggle-label">Mostrar farmacias</span>
+                </label>
+                <div class="lp-legend-row">
+                    <img src="./assets/images/farmacia.png" class="lp-icon-img lp-icon-green">
+                    <span>Abierta <strong>24 horas</strong></span>
+                </div>
+                <div class="lp-legend-row">
+                    <img src="./assets/images/farmacia.png" class="lp-icon-img">
+                    <span>Horario diurno</span>
+                </div>
+                <div class="lp-legend-row">
+                    <img src="./assets/images/farmacia.png" class="lp-icon-img lp-icon-orange">
+                    <span>De turno</span>
+                </div>
+                <div class="lp-note">
+                    <i class="fas fa-info-circle"></i> Hacé clic en el ícono para ver dirección, teléfono y trazar ruta.
+                </div>
+            </div>
+
+            <div class="lp-divider"></div>
+
+            <!-- ORIGEN DE RUTA -->
+            <div class="lp-section">
+                <div class="lp-section-title">
+                    <svg width="14" height="18" viewBox="0 0 22 28" style="vertical-align:middle;margin-right:4px"><ellipse cx="11" cy="10" rx="9" ry="9" fill="#e53935"/><circle cx="11" cy="10" r="4" fill="white"/><polygon points="11,28 3,19 19,19" fill="#e53935"/></svg>
+                    Origen de ruta
+                </div>
+                <div class="lp-legend-row">
+                    <svg width="14" height="18" viewBox="0 0 22 28"><ellipse cx="11" cy="10" rx="9" ry="9" fill="#e53935"/><circle cx="11" cy="10" r="4" fill="white"/><polygon points="11,28 3,19 19,19" fill="#e53935"/></svg>
+                    <span>Pin rojo arrastrable</span>
+                </div>
+                <div class="lp-note">
+                    <i class="fas fa-info-circle"></i> Arrastrá el pin o escribí tu dirección en el campo del header para definir el punto de partida.
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- PANEL BUFFER -->
+    <div id="bufferPanel" class="buffer-panel">
+        <div class="buffer-panel-header">
+            <i class="fas fa-circle-notch"></i> Análisis de proximidad
+        </div>
+        <div class="buffer-panel-body">
+            <div class="buf-desc">Farmacias dentro del radio desde el origen</div>
+
+            <div class="buf-radio-row">
+                <label class="buf-label">Radio</label>
+                <div class="buf-radio-options">
+                    <button class="buf-opt active" data-m="500">500 m</button>
+                    <button class="buf-opt" data-m="1000">1 km</button>
+                    <button class="buf-opt" data-m="2000">2 km</button>
+                </div>
+            </div>
+
+            <button class="btn-run-buffer" onclick="window._cabaRunBuffer()">
+                <i class="fas fa-search-location"></i> Analizar
+            </button>
+
+            <div id="bufferResult" style="display:none;"></div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="myToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <span class="toast-icon me-2"></span>
+                <strong class="me-auto toast-title"></strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body"></div>
+        </div>
+    </div>
+
+</body>
+</html>
