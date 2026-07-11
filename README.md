@@ -66,7 +66,7 @@ npm run deploy
 
 ## Autor
 
-Desarrollado por **DEN** — GeoFly
+Desarrollado por **DEN**
 
 ## Licencia
 
