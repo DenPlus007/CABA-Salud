@@ -63,7 +63,13 @@ Los archivos optimizados se generan en la carpeta `dist/`.
 ```bash
 npm run deploy
 ```
+## Mejoras pendientes
 
+- Mejorar la ubicación geográfica de las capas de Farmacias.
+- Revisar la precisión de la capa de Hospitales.
+- Validar las coordenadas con fuentes oficiales del GCBA.
+- Optimizar la geocodificación de los establecimientos.
+- 
 ## Autor
 
 Desarrollado por **DEN**
